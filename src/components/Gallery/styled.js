@@ -1,0 +1,122 @@
+import styled from "styled-components";
+import { colors, breakpoints, sizes } from "../../theme";
+import * as L from "../Layout/styled";
+
+export const GallerySubtitle = styled(L.SectionSubtitle)`
+  margin-bottom: ${sizes.spacingMd};
+`;
+
+export const GalleryGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: ${sizes.spacingSm};
+  margin-top: ${sizes.spacingSm};
+  max-width: ${sizes.contentMaxWidth};
+  margin-left: auto;
+  margin-right: auto;
+
+  @media (min-width: ${breakpoints.sm}) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: ${sizes.spacingMd};
+  }
+
+  @media (min-width: ${breakpoints.md}) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: ${sizes.spacingMd};
+  }
+
+  @media (min-width: ${breakpoints.lg}) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: ${sizes.spacingMd};
+  }
+
+  @media (min-width: ${breakpoints.tv}) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: ${sizes.spacingLg};
+  }
+`;
+
+export const GalleryItem = styled.div`
+  position: relative;
+  aspect-ratio: 4/5;
+  border-radius: ${sizes.radiusMd};
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: ${colors.shadowDeep};
+  border: 1px solid ${colors.surfaceBorder};
+  transition: all 0.4s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, ${colors.overlay} 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+  }
+
+  &:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: ${colors.shadowDeep}, ${colors.glowStrong};
+
+    &::before {
+      opacity: 1;
+    }
+
+    img {
+      transform: scale(1.08);
+    }
+  }
+`;
+
+export const GalleryImg = styled.img`
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  display: block;
+`;
+
+export const GalleryCaption = styled.div`
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: ${sizes.spacingSm} ${sizes.spacingMd};
+  color: ${colors.text};
+  font-size: ${sizes.fontSm};
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  z-index: 2;
+
+  ${GalleryItem}:hover & {
+    transform: translateY(0);
+  }
+`;
+
+export const CategoryFilter = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: ${sizes.spacingSm};
+  margin-bottom: ${sizes.spacingMd};
+`;
+
+export const CategoryButton = styled.button`
+  padding: ${sizes.spacingXs} ${sizes.spacingSm};
+  background: ${(p) => (p.$active ? colors.accent : colors.surface)};
+  color: ${(p) => (p.$active ? colors.onAccent : colors.text)};
+  border: 1px solid ${(p) => (p.$active ? colors.accent : "transparent")};
+  border-radius: ${sizes.radiusMd};
+  font-size: ${sizes.fontXs};
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: capitalize;
+
+  &:hover {
+    background: ${colors.accent};
+    color: ${colors.onAccent};
+    box-shadow: ${colors.shadowAccentBox}, 0 0 20px ${colors.glow};
+  }
+`;
