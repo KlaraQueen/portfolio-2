@@ -107,22 +107,25 @@ export const HeroSubtitle = styled.p`
 
 export const CarouselWrapper = styled.div`
   width: 100%;
-  max-width: 1200px;
+  max-width: min(1200px, 100vw);
   position: relative;
   z-index: 2;
   margin-top: ${sizes.spacingSm};
+  min-width: 0;
+  padding: 0 clamp(${sizes.spacingSm}, 3vw, ${sizes.spacingMd});
 `;
 
 export const CarouselContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: ${sizes.spacingMd};
+  gap: clamp(${sizes.spacingSm}, 2vw, ${sizes.spacingMd});
   padding: ${sizes.spacingMd};
   padding-bottom: ${sizes.spacingMd};
+  flex-wrap: wrap;
+  min-width: 0;
 
   @media (max-width: ${breakpoints.md}) {
-    gap: ${sizes.spacingSm};
     padding: ${sizes.spacingSm};
   }
 `;

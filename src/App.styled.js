@@ -6,11 +6,20 @@ export const GlobalStyle = createGlobalStyle`
     box-sizing: border-box;
   }
 
+  #root {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
+    width: 100%;
   }
 
   body {
+    overflow-x: hidden;
+    width: 100%;
     margin: 0;
     font-family: "Cormorant Garamond", "Georgia", serif;
     font-weight: 500;

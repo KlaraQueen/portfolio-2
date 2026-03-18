@@ -7,7 +7,8 @@ export const Nav = styled.nav`
   left: 0;
   right: 0;
   z-index: 100;
-  padding: clamp(0.5rem, 2vw, ${sizes.spacingLg}) clamp(0.5rem, 3vw, ${sizes.spacingXl});
+  padding: clamp(0.5rem, 2vw, ${sizes.spacingLg}) clamp(0.5rem, 4vw, ${sizes.spacingXl});
+  max-width: 100vw;
   background: ${colors.overlay};
   backdrop-filter: blur(12px);
   box-shadow: 0 4px 20px rgba(26, 24, 22, 0.15), 0 8px 32px rgba(26, 24, 22, 0.1);

@@ -3,9 +3,10 @@ import { colors, breakpoints, sizes } from "../../theme";
 
 export const ContactGrid = styled.div`
   display: grid;
-  gap: ${sizes.spacingMd};
+  gap: clamp(${sizes.spacingMd}, 3vw, ${sizes.spacingLg});
   max-width: 700px;
   margin: 0 auto;
+  min-width: 0;
 
   @media (min-width: ${breakpoints.md}) {
     grid-template-columns: 1fr 1fr;

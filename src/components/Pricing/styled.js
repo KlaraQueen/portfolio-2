@@ -5,6 +5,7 @@ import * as L from "../Layout/styled";
 export const PricingContent = styled.div`
   width: 100%;
   max-width: 100%;
+  min-width: 0;
   box-sizing: border-box;
 `;
 
@@ -15,34 +16,24 @@ export const PricingSubtitle = styled(L.SectionSubtitle)`
 export const PricingGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: ${sizes.spacingSm};
-  margin-top: ${sizes.spacingSm};
+  gap: clamp(${sizes.spacingSm}, 2vw, ${sizes.spacingLg});
+  margin-top: ${sizes.spacingMd};
   width: 100%;
-  max-width: 720px;
+  max-width: ${sizes.contentMaxWidth};
   margin-left: auto;
   margin-right: auto;
   min-width: 0;
 
   @media (min-width: ${breakpoints.sm}) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: ${sizes.spacingMd};
-  }
-
-  @media (min-width: ${breakpoints.lg}) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: ${sizes.spacingMd};
-  }
-
-  @media (min-width: ${breakpoints.xl}) {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    max-width: 750px;
   }
 `;
 
 export const PricingItem = styled.div`
-  aspect-ratio: 1;
+  min-height: 100px;
   min-width: 0;
   overflow: hidden;
+  width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -67,33 +58,31 @@ export const PricingItem = styled.div`
 `;
 
 export const PricingName = styled.span`
-  font-size: ${sizes.fontXs};
+  font-size: ${sizes.fontSm};
   color: ${colors.text};
   text-align: center;
-  line-height: 1.3;
-  word-break: break-word;
+  line-height: 1.4;
+  hyphens: none;
+  max-width: 100%;
+  overflow-wrap: break-word;
 
-  @media (min-width: ${breakpoints.sm}) {
-    font-size: ${sizes.fontSm};
-  }
-
-  @media (min-width: ${breakpoints.lg}) {
+  @media (min-width: ${breakpoints.md}) {
     font-size: ${sizes.fontMd};
   }
 `;
 
 export const PricingPrice = styled.span`
-  font-size: ${sizes.fontXs};
+  font-size: ${sizes.fontSm};
   color: ${colors.accent};
   font-weight: 500;
   text-shadow: 0 0 15px ${colors.glow};
   text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 
-  @media (min-width: ${breakpoints.sm}) {
-    font-size: ${sizes.fontSm};
-  }
-
-  @media (min-width: ${breakpoints.lg}) {
+  @media (min-width: ${breakpoints.md}) {
     font-size: ${sizes.fontMd};
   }
 `;

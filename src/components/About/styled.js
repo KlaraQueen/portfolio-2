@@ -9,6 +9,7 @@ export const AboutSubtitle = styled(L.SectionSubtitle)`
 export const AboutContent = styled.div`
   max-width: 800px;
   margin: 0 auto;
+  min-width: 0;
 `;
 
 export const AboutDescription = styled.p`
@@ -24,8 +25,8 @@ export const AboutDescription = styled.p`
 
 export const StatsGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: ${sizes.spacingMd};
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(${sizes.spacingMd}, 3vw, ${sizes.spacingLg});
   margin: ${sizes.spacingXl} 0;
   padding: ${sizes.spacingLg};
   background: ${colors.surface};

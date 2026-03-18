@@ -9,13 +9,10 @@ export const Main = styled.main`
 `;
 
 export const Section = styled.section`
-  padding: ${sizes.spacingSection} ${sizes.spacingLg};
+  padding: ${sizes.spacingSection} clamp(${sizes.spacingSm}, 4vw, ${sizes.spacingXl});
   max-width: 1200px;
   margin: 0 auto;
-
-  @media (min-width: ${breakpoints.md}) {
-    padding: ${sizes.spacingSection} ${sizes.spacingXl};
-  }
+  min-width: 0;
 
   @media (min-width: ${breakpoints.tv}) {
     max-width: 1800px;

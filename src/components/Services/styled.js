@@ -8,12 +8,13 @@ export const ServicesSubtitle = styled(L.SectionSubtitle)`
 
 export const ServicesGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: ${sizes.spacingSm};
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(${sizes.spacingSm}, 2vw, ${sizes.spacingLg});
   margin-top: ${sizes.spacingSm};
   max-width: ${sizes.contentMaxWidth};
   margin-left: auto;
   margin-right: auto;
+  min-width: 0;
 
   @media (min-width: ${breakpoints.sm}) {
     grid-template-columns: repeat(2, 1fr);
@@ -39,6 +40,7 @@ export const ServiceCard = styled.div`
   border: 1px solid ${colors.surfaceBorder};
   position: relative;
   overflow: hidden;
+  min-width: 0;
   box-shadow: ${colors.shadowLayered};
 
   @media (min-width: ${breakpoints.sm}) {
