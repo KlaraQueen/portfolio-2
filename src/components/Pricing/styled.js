@@ -1,5 +1,11 @@
 import styled from "styled-components";
 import { colors, breakpoints, sizes } from "../../theme";
+import {
+  tileContentCardLift,
+  tileTopAccentBarBase,
+  tileLiftTransition,
+  tileHoverLift,
+} from "../../styles/tileCardLift";
 import * as L from "../Layout/styled";
 
 export const PricingContent = styled.div`
@@ -30,6 +36,7 @@ export const PricingGrid = styled.div`
 `;
 
 export const PricingItem = styled.div`
+  position: relative;
   min-height: 100px;
   min-width: 0;
   overflow: hidden;
@@ -43,13 +50,15 @@ export const PricingItem = styled.div`
   background: ${colors.surface};
   border-radius: ${sizes.radiusMd};
   border: 1px solid ${colors.surfaceBorder};
-  transition: all 0.3s ease;
+  transition: ${tileLiftTransition};
   box-shadow: ${colors.shadowLayered};
+  cursor: pointer;
 
-  &:hover {
-    border-color: ${colors.accent};
-    box-shadow: ${colors.shadowDeep}, ${colors.glowStrong};
-  }
+  ${tileTopAccentBarBase}
+
+  ${tileHoverLift(tileContentCardLift)}
+
+  ${(p) => p.$selected && tileContentCardLift}
 
   @media (min-width: ${breakpoints.sm}) {
     border-radius: ${sizes.radiusLg};
@@ -75,7 +84,6 @@ export const PricingPrice = styled.span`
   font-size: ${sizes.fontSm};
   color: ${colors.accent};
   font-weight: 500;
-  text-shadow: 0 0 15px ${colors.glow};
   text-align: center;
   max-width: 100%;
   overflow: hidden;

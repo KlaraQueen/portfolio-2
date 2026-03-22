@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { colors, sizes } from "../../../theme";
+import { colors, sizes, hoverDesktop } from "../../../theme";
 
 export const Overlay = styled.div`
   position: fixed;
@@ -29,7 +29,7 @@ export const Img = styled.img`
   max-height: 90vh;
   object-fit: contain;
   border-radius: ${sizes.radiusMd};
-  box-shadow: ${colors.shadowLg}, ${colors.glowStrong};
+  box-shadow: ${colors.shadowLg};
   user-select: none;
   pointer-events: none;
 `;
@@ -59,10 +59,19 @@ export const NavButton = styled.button`
     line-height: 1;
   }
 
-  &:hover {
+  @media ${hoverDesktop} {
+    &:hover {
+      background: ${colors.accent};
+      color: ${colors.onAccent};
+      box-shadow: ${colors.shadowTileLift};
+    }
+  }
+
+  &:active {
     background: ${colors.accent};
     color: ${colors.onAccent};
-    box-shadow: ${colors.shadowAccentBox}, ${colors.glowStrong};
+    box-shadow: ${colors.shadowTileGlow};
+    transform: translateY(-50%) scale(0.96);
   }
 
   @media (max-width: 768px) {

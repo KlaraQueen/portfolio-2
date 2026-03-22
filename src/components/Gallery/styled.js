@@ -1,5 +1,10 @@
-import styled from "styled-components";
-import { colors, breakpoints, sizes } from "../../theme";
+import styled, { css } from "styled-components";
+import { colors, breakpoints, sizes, hoverDesktop } from "../../theme";
+import {
+  tileGalleryPhotoLift,
+  tileLiftTransition,
+  tileHoverLift,
+} from "../../styles/tileCardLift";
 import * as L from "../Layout/styled";
 
 export const GallerySubtitle = styled(L.SectionSubtitle)`
@@ -44,9 +49,12 @@ export const GalleryItem = styled.div`
   overflow: hidden;
   min-width: 0;
   cursor: pointer;
-  box-shadow: ${colors.shadowDeep};
+  box-shadow: ${colors.shadowLayered};
   border: 1px solid ${colors.surfaceBorder};
-  transition: all 0.4s ease;
+  transition: ${tileLiftTransition};
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 
   &::before {
     content: "";
@@ -58,18 +66,9 @@ export const GalleryItem = styled.div`
     z-index: 1;
   }
 
-  &:hover {
-    transform: translateY(-4px) scale(1.02);
-    box-shadow: ${colors.shadowDeep}, ${colors.glowStrong};
+  ${tileHoverLift(tileGalleryPhotoLift)}
 
-    &::before {
-      opacity: 1;
-    }
-
-    img {
-      transform: scale(1.08);
-    }
-  }
+  ${(p) => p.$selected && tileGalleryPhotoLift}
 `;
 
 export const GalleryImg = styled.img`
@@ -92,9 +91,15 @@ export const GalleryCaption = styled.div`
   transition: transform 0.3s ease;
   z-index: 2;
 
-  ${GalleryItem}:hover & {
-    transform: translateY(0);
+  @media ${hoverDesktop} {
+    ${GalleryItem}:hover & {
+      transform: translateY(0);
+    }
   }
+
+  ${(p) => p.$selected && css`
+    transform: translateY(0);
+  `}
 `;
 
 export const CategoryFilter = styled.div`
@@ -116,9 +121,18 @@ export const CategoryButton = styled.button`
   transition: all 0.3s ease;
   text-transform: capitalize;
 
-  &:hover {
+  @media ${hoverDesktop} {
+    &:hover {
+      background: ${colors.accent};
+      color: ${colors.onAccent};
+      box-shadow: ${colors.shadowTileLift};
+    }
+  }
+
+  &:active {
     background: ${colors.accent};
     color: ${colors.onAccent};
-    box-shadow: ${colors.shadowAccentBox}, 0 0 20px ${colors.glow};
+    box-shadow: ${colors.shadowTileGlow};
+    transform: scale(0.98);
   }
 `;

@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { colors, breakpoints, sizes } from "../../theme";
+import { colors, breakpoints, sizes, hoverDesktop } from "../../theme";
 
 export const ContactGrid = styled.div`
   display: grid;
@@ -27,11 +27,20 @@ export const ContactItem = styled.a`
   border: 1px solid ${colors.surfaceBorder};
   box-shadow: ${colors.shadowLayered};
 
-  &:hover {
+  @media ${hoverDesktop} {
+    &:hover {
+      background: ${colors.surfaceHover};
+      border-color: ${colors.accent};
+      box-shadow: ${colors.shadowTileLift};
+      transform: translateY(-2px);
+    }
+  }
+
+  &:active {
     background: ${colors.surfaceHover};
     border-color: ${colors.accent};
-    box-shadow: ${colors.shadowDeep}, ${colors.glowStrong};
-    transform: translateY(-2px);
+    box-shadow: ${colors.shadowTileGlow};
+    transform: translateY(0);
   }
 
   &.fullWidth {
@@ -44,7 +53,6 @@ export const ContactInfo = styled.div``;
 export const ContactIcon = styled.span`
   font-size: 1.25rem;
   color: ${colors.accent};
-  text-shadow: 0 0 15px ${colors.glow};
 `;
 
 export const ContactLabel = styled.span`
@@ -94,10 +102,19 @@ export const SocialLink = styled.a`
 
   box-shadow: ${colors.shadowSm};
 
-  &:hover {
+  @media ${hoverDesktop} {
+    &:hover {
+      background: ${colors.accent};
+      color: ${colors.onAccent};
+      box-shadow: ${colors.shadowTileLift};
+      transform: scale(1.08);
+    }
+  }
+
+  &:active {
     background: ${colors.accent};
     color: ${colors.onAccent};
-    box-shadow: ${colors.shadowAccentBox}, ${colors.glowStrong};
-    transform: scale(1.1);
+    box-shadow: ${colors.shadowTileGlow};
+    transform: scale(1.02);
   }
 `;

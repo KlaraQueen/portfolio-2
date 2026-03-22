@@ -5,7 +5,7 @@ export const FooterSection = styled.footer`
   padding: ${sizes.spacingMd} ${sizes.spacingLg};
   background: ${colors.footerBg};
   border-top: 2px solid ${colors.surfaceBorder};
-  box-shadow: 0 -4px 24px rgba(26, 24, 22, 0.08);
+  box-shadow: 0 -1px 0 rgba(26, 24, 22, 0.06);
   text-align: center;
 
   @media (min-width: ${breakpoints.md}) {

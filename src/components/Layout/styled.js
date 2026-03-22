@@ -13,6 +13,7 @@ export const Section = styled.section`
   max-width: 1200px;
   margin: 0 auto;
   min-width: 0;
+  scroll-margin-top: clamp(4.5rem, 14vw, 6rem);
 
   @media (min-width: ${breakpoints.tv}) {
     max-width: 1800px;
@@ -24,7 +25,6 @@ export const SectionTitle = styled.h2`
   font-weight: 500;
   color: ${colors.accent};
   text-align: center;
-  text-shadow: 0 0 20px ${colors.glow};
   margin-bottom: ${sizes.spacingSm};
   letter-spacing: 0.2em;
   text-transform: uppercase;

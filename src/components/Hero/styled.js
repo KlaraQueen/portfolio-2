@@ -1,5 +1,5 @@
 import styled, { keyframes } from "styled-components";
-import { colors, breakpoints, sizes } from "../../theme";
+import { colors, breakpoints, sizes, hoverDesktop } from "../../theme";
 
 const fadeIn = keyframes`
   from { opacity: 0; transform: scale(0.98); }
@@ -64,7 +64,7 @@ export const HeroTitle = styled.h1`
   letter-spacing: 0.08em;
   text-transform: uppercase;
   z-index: 2;
-  text-shadow: 0 4px 20px ${colors.shadow}, 0 0 40px ${colors.glow};
+  text-shadow: 0 2px 8px ${colors.shadow};
   animation: ${shimmer} 3s ease-in-out infinite;
   max-width: 100%;
   padding: 0 ${sizes.spacingXs};
@@ -98,7 +98,7 @@ export const HeroSubtitle = styled.p`
   letter-spacing: 0.2em;
   margin-bottom: ${sizes.spacingMd};
   z-index: 2;
-  text-shadow: 0 2px 10px ${colors.shadowAccent}, 0 0 30px ${colors.glow};
+  text-shadow: 0 1px 4px ${colors.shadow};
 
   @media (min-width: ${breakpoints.md}) {
     font-size: ${sizes.fontLg};
@@ -142,15 +142,22 @@ export const SideImage = styled.div`
   height: 95px;
   border-radius: ${sizes.radiusMd};
   overflow: hidden;
-  box-shadow: ${colors.shadowDeep};
+  box-shadow: ${colors.shadowSm};
   border: 2px solid ${colors.surfaceBorder};
   opacity: 0.7;
   transition: all 0.3s ease;
   flex-shrink: 0;
 
-  &:hover {
+  @media ${hoverDesktop} {
+    &:hover {
+      opacity: 1;
+      box-shadow: ${colors.shadowTileLift};
+    }
+  }
+
+  &:active {
     opacity: 1;
-    box-shadow: ${colors.shadowDeep}, ${colors.glowStrong};
+    box-shadow: ${colors.shadowTileGlow};
   }
 
   @media (max-width: ${breakpoints.md}) {
@@ -180,7 +187,7 @@ export const CenterImage = styled.div`
   height: 275px;
   border-radius: ${sizes.radiusLg};
   overflow: hidden;
-  box-shadow: ${colors.shadowDeep}, ${colors.shadowAccentBox}, 0 0 40px ${colors.glow};
+  box-shadow: ${colors.shadowMd};
   border: 3px solid ${colors.surfaceBorder};
   animation: ${fadeIn} 0.8s ease-out;
   flex-shrink: 0;

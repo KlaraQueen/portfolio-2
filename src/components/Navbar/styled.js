@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { colors, breakpoints, sizes } from "../../theme";
+import { colors, breakpoints, sizes, hoverDesktop } from "../../theme";
 
 export const Nav = styled.nav`
   position: fixed;
@@ -11,7 +11,7 @@ export const Nav = styled.nav`
   max-width: 100vw;
   background: ${colors.overlay};
   backdrop-filter: blur(12px);
-  box-shadow: 0 4px 20px rgba(26, 24, 22, 0.15), 0 8px 32px rgba(26, 24, 22, 0.1);
+  box-shadow: 0 1px 0 rgba(26, 24, 22, 0.06);
   border-bottom: 1px solid ${colors.surfaceBorder};
 `;
 
@@ -40,8 +40,15 @@ export const NavLink = styled.a`
   padding: clamp(0.25rem, 1vw, ${sizes.spacingSm}) clamp(0.2rem, 0.5vw, 0.5rem);
   white-space: nowrap;
 
-  &:hover {
+  @media ${hoverDesktop} {
+    &:hover {
+      color: ${colors.accent};
+      text-shadow: 0 0 12px ${colors.glow};
+    }
+  }
+
+  &:active {
     color: ${colors.accent};
-    text-shadow: 0 0 20px ${colors.shadowAccent}, 0 0 40px ${colors.glow};
+    text-shadow: 0 0 20px ${colors.shadowAccent};
   }
 `;

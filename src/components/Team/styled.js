@@ -75,7 +75,6 @@ export const TeamName = styled.h3`
   font-weight: 500;
   color: ${colors.accent};
   margin-bottom: ${sizes.spacingXs};
-  text-shadow: 0 0 15px ${colors.glow};
   letter-spacing: 0.1em;
 
   @media (min-width: ${breakpoints.md}) {

@@ -38,6 +38,9 @@ export const transitions = {
   slow: "500ms ease",
 };
 
+/** Tylko mysz/trackpad – nie dotyk przy przewijaniu (unika „skaczącego” hover na kafelkach) */
+export const hoverDesktop = "(hover: hover) and (pointer: fine)";
+
 export const colors = {
   primary: "#e8e3dc",
   secondary: "#ddd8d0",
@@ -61,12 +64,17 @@ export const colors = {
   footerBg: "#ddd8d0",
   footerText: "#4a4744",
   divider: "#d5cfc6",
-  shadowSm: "0 2px 8px rgba(26, 24, 22, 0.14), 0 4px 20px rgba(26, 24, 22, 0.1)",
-  shadowMd: "0 4px 12px rgba(26, 24, 22, 0.18), 0 12px 32px rgba(26, 24, 22, 0.14), 0 20px 56px rgba(26, 24, 22, 0.1)",
-  shadowLg: "0 8px 16px rgba(26, 24, 22, 0.2), 0 20px 40px rgba(26, 24, 22, 0.16), 0 32px 80px rgba(26, 24, 22, 0.12)",
-  shadowAccentBox: "0 4px 20px rgba(166, 122, 122, 0.3), 0 8px 40px rgba(166, 122, 122, 0.15)",
-  shadowGlow: "0 0 40px rgba(166, 122, 122, 0.2), 0 0 80px rgba(166, 122, 122, 0.1)",
-  shadowLayered: "0 4px 12px rgba(26, 24, 22, 0.18), 0 12px 32px rgba(26, 24, 22, 0.14), 0 24px 64px rgba(26, 24, 22, 0.12)",
-  shadowDeep: "0 6px 16px rgba(26, 24, 22, 0.22), 0 16px 48px rgba(26, 24, 22, 0.18), 0 32px 96px rgba(26, 24, 22, 0.14)",
-  glowStrong: "0 0 30px rgba(166, 122, 122, 0.35), 0 0 60px rgba(166, 122, 122, 0.2)",
+  shadowSm: "0 1px 4px rgba(26, 24, 22, 0.08)",
+  shadowMd: "0 2px 8px rgba(26, 24, 22, 0.1)",
+  shadowLg: "0 4px 14px rgba(26, 24, 22, 0.1)",
+  shadowAccentBox: "0 2px 8px rgba(166, 122, 122, 0.15)",
+  shadowGlow: "0 0 12px rgba(166, 122, 122, 0.08)",
+  shadowLayered: "0 2px 8px rgba(26, 24, 22, 0.1)",
+  shadowDeep: "0 4px 12px rgba(26, 24, 22, 0.12)",
+  glowStrong: "0 2px 8px rgba(166, 122, 122, 0.12)",
+  /** Cień + obramowanie przy hover / naciśnięciu kafelka */
+  shadowTileLift:
+    "0 6px 20px rgba(26, 24, 22, 0.14), 0 2px 8px rgba(26, 24, 22, 0.08), 0 0 0 2px rgba(166, 122, 122, 0.35)",
+  shadowTileGlow:
+    "0 8px 28px rgba(26, 24, 22, 0.12), 0 4px 16px rgba(166, 122, 122, 0.22), 0 0 0 2px rgba(166, 122, 122, 0.3)",
 };

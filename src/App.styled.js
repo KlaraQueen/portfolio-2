@@ -4,6 +4,25 @@ import { colors } from "./theme";
 export const GlobalStyle = createGlobalStyle`
   * {
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img,
+  picture,
+  video {
+    outline: none;
+    -webkit-user-drag: none;
+  }
+
+  a:focus:not(:focus-visible),
+  button:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid ${colors.accent};
+    outline-offset: 2px;
   }
 
   #root {
@@ -13,6 +32,7 @@ export const GlobalStyle = createGlobalStyle`
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: clamp(4.5rem, 14vw, 6rem);
     overflow-x: hidden;
     width: 100%;
   }

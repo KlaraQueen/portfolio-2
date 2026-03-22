@@ -1,5 +1,11 @@
 import styled from "styled-components";
 import { colors, breakpoints, sizes } from "../../theme";
+import {
+  tileContentCardLift,
+  tileTopAccentBarBase,
+  tileLiftTransition,
+  tileHoverLift,
+} from "../../styles/tileCardLift";
 import * as L from "../Layout/styled";
 
 export const ServicesSubtitle = styled(L.SectionSubtitle)`
@@ -36,40 +42,24 @@ export const ServiceCard = styled.div`
   border-radius: ${sizes.radiusMd};
   padding: ${sizes.spacingSm} ${sizes.spacingMd};
   text-align: center;
-  transition: all 0.4s ease;
+  transition: ${tileLiftTransition};
   border: 1px solid ${colors.surfaceBorder};
   position: relative;
   overflow: hidden;
   min-width: 0;
   box-shadow: ${colors.shadowLayered};
+  cursor: pointer;
 
   @media (min-width: ${breakpoints.sm}) {
     border-radius: ${sizes.radiusLg};
     padding: ${sizes.spacingMd} ${sizes.spacingLg};
   }
 
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, ${colors.accent}, ${colors.accentLight});
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
+  ${tileTopAccentBarBase}
 
-  &:hover {
-    transform: translateY(-6px);
-    box-shadow: ${colors.shadowDeep}, ${colors.glowStrong};
-    border-color: ${colors.accent};
-    background: ${colors.surfaceHover};
+  ${tileHoverLift(tileContentCardLift)}
 
-    &::before {
-      opacity: 1;
-    }
-  }
+  ${(p) => p.$selected && tileContentCardLift}
 `;
 
 export const ServiceIcon = styled.div`
@@ -81,7 +71,6 @@ export const ServiceIcon = styled.div`
   justify-content: center;
   font-size: 1.1rem;
   color: ${colors.accent};
-  text-shadow: 0 0 20px ${colors.shadowAccent}, 0 0 40px ${colors.glow};
 
   @media (min-width: ${breakpoints.sm}) {
     width: 48px;

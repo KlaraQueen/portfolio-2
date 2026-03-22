@@ -49,7 +49,6 @@ export const StatValue = styled.div`
   font-size: 2rem;
   font-weight: 600;
   color: ${colors.accent};
-  text-shadow: 0 0 20px ${colors.glow};
   margin-bottom: ${sizes.spacingXs};
 
   @media (min-width: ${breakpoints.md}) {
