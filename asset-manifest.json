@@ -1,6 +1,6 @@
 {
   "files": {
-    "main.js": "/portfolio-2/static/js/main.a36d2225.js",
+    "main.js": "/portfolio-2/static/js/main.2b1c6f4f.js",
     "static/media/pexels-marlonretratos-2915216.jpg": "/portfolio-2/static/media/pexels-marlonretratos-2915216.955dee770062247b6103.jpg",
     "static/media/pexels-adrienne-andersen-1174503-2552127.jpg": "/portfolio-2/static/media/pexels-adrienne-andersen-1174503-2552127.56a3380e791707b9d0eb.jpg",
     "static/media/pexels-1434506-11388580.jpg": "/portfolio-2/static/media/pexels-1434506-11388580.49b528d62ad22d0b8f1b.jpg",
@@ -12,9 +12,9 @@
     "static/media/pexels-viscoseillusion-4006513.jpg": "/portfolio-2/static/media/pexels-viscoseillusion-4006513.621a127b24011b027c13.jpg",
     "static/media/fotograf.png": "/portfolio-2/static/media/fotograf.6be8e8e2365caa1cdcf3.png",
     "index.html": "/portfolio-2/index.html",
-    "main.a36d2225.js.map": "/portfolio-2/static/js/main.a36d2225.js.map"
+    "main.2b1c6f4f.js.map": "/portfolio-2/static/js/main.2b1c6f4f.js.map"
   },
   "entrypoints": [
-    "static/js/main.a36d2225.js"
+    "static/js/main.2b1c6f4f.js"
   ]
 }
