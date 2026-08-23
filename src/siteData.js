@@ -1,4 +1,8 @@
-const imageContext = require.context("./Images", false, /\.(jpg|jpeg|png|gif|webp)$/);
+const imageContext = require.context(
+  "./Images",
+  false,
+  /\.(jpg|jpeg|png|gif|webp)$/,
+);
 const imageFiles = imageContext
   .keys()
   .filter((key) => !key.includes("fotograf"))
@@ -13,7 +17,8 @@ const repeatToLength = (arr, len) => {
 export const siteConfig = {
   name: "Studio Fotograficzne",
   title: "Studio Fotograficzne | Portfolio",
-  description: "Profesjonalne studio fotograficzne - portrety, reportaże ślubne, sesje produktowe",
+  description:
+    "Profesjonalne studio fotograficzne- portrety, reportaże ślubne, sesje produktowe",
 };
 
 const heroAlts = [
@@ -37,8 +42,10 @@ export const heroConfig = {
 export const aboutConfig = {
   title: "O nas",
   subtitle: "Pasja do światła i kadru",
-  description: "Od ponad 10 lat tworzymy niepowtarzalne zdjęcia, które zatrzymują najważniejsze chwile. Specjalizujemy się w portretach, reportażach ślubnych i sesjach produktowych. Każde zdjęcie to historia – opowiedz nam swoją.",
-  descriptionExtended: "Wierzymy, że prawdziwa fotografia rodzi się z uważności i cierpliwości. Nie gonimy za trendami – szukamy tego, co unikalne w każdym człowieku, przedmiocie czy wydarzeniu. Nasze studio to przestrzeń, w której światło, kompozycja i emocje spotykają się w jednym kadrze.",
+  description:
+    "Od ponad 10 lat tworzymy niepowtarzalne zdjęcia, które zatrzymują najważniejsze chwile. Specjalizujemy się w portretach, reportażach ślubnych i sesjach produktowych. Każde zdjęcie to historia – opowiedz nam swoją.",
+  descriptionExtended:
+    "Wierzymy, że prawdziwa fotografia rodzi się z uważności i cierpliwości. Nie gonimy za trendami – szukamy tego, co unikalne w każdym człowieku, przedmiocie czy wydarzeniu. Nasze studio to przestrzeń, w której światło, kompozycja i emocje spotykają się w jednym kadrze.",
   stats: [
     { value: "10+", label: "lat doświadczenia" },
     { value: "500+", label: "zrealizowanych sesji" },
@@ -50,11 +57,36 @@ export const servicesConfig = {
   title: "Nasza oferta",
   subtitle: "Profesjonalne usługi fotograficzne",
   items: [
-    { title: "Portrety", description: "Studyjne i plenerowe sesje portretowe. Idealne do CV, mediów społecznościowych lub po prostu dla siebie.", icon: "portrait" },
-    { title: "Reportaże ślubne", description: "Pełna dokumentacja Waszego wielkiego dnia. Od przygotowań po ostatni taniec – zatrzymamy każdą chwilę.", icon: "wedding" },
-    { title: "Sesje produktowe", description: "Profesjonalna fotografia dla firm. E-commerce, katalogi, reklamy – Twoje produkty w najlepszym świetle.", icon: "product" },
-    { title: "Fotografia modowa", description: "Lookbooki, sesje dla marek odzieżowych. Kreacje, które sprzedają się same.", icon: "fashion" },
-    { title: "Eventy", description: "Konferencje, gale, imprezy firmowe. Dynamiczna dokumentacja każdego wydarzenia.", icon: "event" },
+    {
+      title: "Portrety",
+      description:
+        "Studyjne i plenerowe sesje portretowe. Idealne do CV, mediów społecznościowych lub po prostu dla siebie.",
+      icon: "portrait",
+    },
+    {
+      title: "Reportaże ślubne",
+      description:
+        "Pełna dokumentacja Waszego wielkiego dnia. Od przygotowań po ostatni taniec – zatrzymamy każdą chwilę.",
+      icon: "wedding",
+    },
+    {
+      title: "Sesje produktowe",
+      description:
+        "Profesjonalna fotografia dla firm. E-commerce, katalogi, reklamy – Twoje produkty w najlepszym świetle.",
+      icon: "product",
+    },
+    {
+      title: "Fotografia modowa",
+      description:
+        "Lookbooki, sesje dla marek odzieżowych. Kreacje, które sprzedają się same.",
+      icon: "fashion",
+    },
+    {
+      title: "Eventy",
+      description:
+        "Konferencje, gale, imprezy firmowe. Dynamiczna dokumentacja każdego wydarzenia.",
+      icon: "event",
+    },
   ],
 };
 
@@ -74,7 +106,18 @@ const galleryAlts = [
 ];
 
 const galleryCategories = [
-  "portret", "ślub", "produkty", "dokumenty", "inne", "portret", "ślub", "produkty", "dokumenty", "inne", "portret", "ślub",
+  "portret",
+  "ślub",
+  "produkty",
+  "dokumenty",
+  "inne",
+  "portret",
+  "ślub",
+  "produkty",
+  "dokumenty",
+  "inne",
+  "portret",
+  "ślub",
 ];
 
 export const galleryConfig = {
@@ -95,7 +138,8 @@ export const teamConfig = {
       name: "Fotograf",
       role: "Główny fotograf",
       image: require("./Images/fotograf.png"),
-      description: "Profesjonalny fotograf z pasją do uchwycania niepowtarzalnych chwil. Z aparatem w dłoni od lat – każdy kadr to dla mnie opowiadanie historii światłem i emocją. Specjalizuję się w portretach, reportażach ślubnych i sesjach produktowych. W fotografii cenię autentyczność, naturalność i ten moment, gdy wszystko się składa w jeden idealny obraz.",
+      description:
+        "Profesjonalny fotograf z pasją do uchwycania niepowtarzalnych chwil. Z aparatem w dłoni od lat – każdy kadr to dla mnie opowiadanie historii światłem i emocją. Specjalizuję się w portretach, reportażach ślubnych i sesjach produktowych. W fotografii cenię autentyczność, naturalność i ten moment, gdy wszystko się składa w jeden idealny obraz.",
     },
   ],
 };
